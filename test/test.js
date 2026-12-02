@@ -73,3 +73,8 @@ test('Google News: oprindeligt medie gemmes', () => {
   assert.strictEqual(i.origin, 'Berlingske');
   assert.strictEqual(i.title, 'Ny AI-lov vedtaget - Berlingske');
 });
+
+test('Google News: kildens adresse gemmes (til .dk-filter)', () => {
+  const [i] = parseFeed(`<rss><channel><item><title>AI-aksjer - Finansavisen</title><link>https://news.google.com/rss/articles/n</link><source url="https://www.finansavisen.no">Finansavisen</source></item></channel></rss>`);
+  assert.strictEqual(i.originUrl, 'https://www.finansavisen.no');
+});

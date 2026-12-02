@@ -34,7 +34,9 @@ async function fetchFeed(src, group) {
     const newest = items.map(i => i.date).filter(Boolean).sort().pop() || null;
     const stale = !newest || Date.now() - Date.parse(newest) > STALE_DAYS * 86400000;
     const tag = (src.tag || src.name.slice(0, 3)).toUpperCase();
-    const out = items.map(i => {
+    // Kun medier fra bestemte domæner (fx .dk), når feedet samler mange lande
+    const keep = i => !src.onlyDomain || (() => { try { return new URL(i.originUrl).hostname.endsWith(src.onlyDomain); } catch { return false; } })();
+    const out = items.filter(keep).map(i => {
       if (src.aggregator && i.origin) {
         // "Overskrift - Berlingske" → "Overskrift", kilde "Berlingske (via Google News)"
         const title = i.title.endsWith(' - ' + i.origin) ? i.title.slice(0, -(i.origin.length + 3)) : i.title;
@@ -86,7 +88,7 @@ function loadFeeds() {
   if (!out.dk.length && !out.world.length) throw new Error('feeds.json indeholder ingen gyldige kilder (felterne "dk" og "world" med name + url)');
   return out;
 }
-const short = ({ title, link, date, source, tag, summary }) =>
+const short = ({ title, link, date, source, tag, summary }) => // originUrl udelades bevidst
   ({ title, link, date, source, tag, summary: summary.length > 300 ? summary.slice(0, 297).replace(/\s+\S*$/, '') + ' …' : summary });
 const WEEK_MS = 7 * 86400000;
 
