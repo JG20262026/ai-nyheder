@@ -35,6 +35,7 @@ async function fetchFeed(src, group) {
     const stale = !newest || Date.now() - Date.parse(newest) > STALE_DAYS * 86400000;
     const tag = (src.tag || src.name.slice(0, 3)).toUpperCase();
     // Kun medier fra bestemte domæner (fx .dk), når feedet samler mange lande
+    if (src.aggregator && process.env.DEBUG_FEEDS) console.log('DEBUG', src.name, JSON.stringify(items.slice(0, 3).map(i => [i.origin, i.originUrl])), JSON.stringify(xml.match(/<source\b[^>]*>[^<]*<\/source>/i)));
     const keep = i => !src.onlyDomain || (() => { try { return new URL(i.originUrl).hostname.endsWith(src.onlyDomain); } catch { return false; } })();
     const out = items.filter(keep).map(i => {
       if (src.aggregator && i.origin) {
