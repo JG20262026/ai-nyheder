@@ -1,0 +1,28 @@
+name: Hold i live
+
+# GitHub slår planlagte kørsler fra, hvis et offentligt repository ikke har ændringer i 60 dage.
+# Dette job gemmer en dato én gang om måneden, så repositoriet altid tæller som aktivt.
+on:
+  schedule:
+    - cron: '17 3 1 * *'   # den 1. i hver måned kl. 03.17 UTC
+  push:
+    branches: [main]
+    paths: ['.github/workflows/hold-i-live.yml']   # kører én gang, når jobbet selv ændres (test)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  livstegn:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gem dato og commit
+        run: |
+          date -u +"%Y-%m-%dT%H:%M:%SZ" > .github/sidste-livstegn.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/sidste-livstegn.txt
+          git commit -m "Månedligt livstegn (holder automatiske opdateringer aktive)"
+          git push
