@@ -42,7 +42,7 @@ async function fetchFeed(src, group) {
         const title = i.title.endsWith(' - ' + i.origin) ? i.title.slice(0, -(i.origin.length + 3)) : i.title;
         return { ...i, title, source: `${i.origin} (via ${src.via || src.name})`, tag: abbr(i.origin) };
       }
-      return { ...i, source: src.name, tag };
+      return { ...i, source: src.name, tag, allAI: !!src.allAI, noBanner: !!src.noBanner };
     });
     lastGood.set(src.url, { at: new Date().toISOString(), items: out });
     return { status: { name: src.name, group, url: src.url, ok: true, count: items.length, newest, stale, ms: Date.now() - started }, items: out };
@@ -100,13 +100,14 @@ async function collect() {
   const world = dedupe(results.filter(r => r.status.group === 'world').flatMap(r => r.items)).sort(newestFirst);
   const now = Date.now();
   const recent = i => i.date && now - Date.parse(i.date) < 24 * 3600 * 1000;
+  const ai = i => i.allAI || isAI(i); // rene AI-medier tæller altid med
   return {
     fetchedAt: new Date().toISOString(),
     sources: results.map(r => r.status),
-    banner: dk.filter(recent).slice(0, 400).map(({ title, link, date, source, tag }) => ({ title, link, date, source, tag })),
+    banner: dk.filter(i => recent(i) && !i.noBanner).slice(0, 400).map(({ title, link, date, source, tag }) => ({ title, link, date, source, tag })),
     // AI-filter på fuld tekst; resumé forkortes kun til visning
-    aiDk: dk.filter(i => isAI(i) && i.date && now - Date.parse(i.date) < WEEK_MS).slice(0, 80).map(short),
-    aiWorld: world.filter(i => isAI(i) && i.date && now - Date.parse(i.date) < WEEK_MS).slice(0, 80).map(short),
+    aiDk: dk.filter(i => ai(i) && i.date && now - Date.parse(i.date) < WEEK_MS).slice(0, 80).map(short),
+    aiWorld: world.filter(i => ai(i) && i.date && now - Date.parse(i.date) < WEEK_MS).slice(0, 80).map(short),
   };
 }
 

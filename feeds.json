@@ -1,5 +1,5 @@
 {
-  "_info": "Kilder til dashboardet. 'dk' = danske medier (banner + AI i Danmark). 'world' = internationale medier (AI i verden). 'tag' = forkortelsen i listen. Tilføj eller fjern linjer frit; dashboardet viser, hvilke kilder der ikke kunne hentes. 'aggregator': true betyder, at feedet samler flere medier (fx Google News); så vises det oprindelige medie. 'onlyDomain' begrænser et samle-feed til medier på det domæne (fx .dk).",
+  "_info": "Kilder til dashboardet. 'dk' = danske medier (banner + AI i Danmark). 'world' = internationale medier (AI i verden). 'tag' = forkortelsen i listen. Tilføj eller fjern linjer frit; dashboardet viser, hvilke kilder der ikke kunne hentes. 'aggregator': true betyder, at feedet samler flere medier (fx Google News); så vises det oprindelige medie. 'onlyDomain' begrænser et samle-feed til medier på det domæne (fx .dk). 'allAI': true = rene AI-medier; alle deres nyheder vises, også uden ordet AI. 'noBanner': true = vises ikke i banneret (fx podcasts).",
   "dk": [
     {
       "name": "DR",
@@ -19,7 +19,7 @@
     {
       "name": "Jyllands-Posten",
       "tag": "JP",
-      "url": "https://jyllands-posten.dk/?service=rssfeed"
+      "url": "https://feeds.jp.dk/jp/seneste"
     },
     {
       "name": "Ekstra Bladet",
@@ -49,17 +49,12 @@
     {
       "name": "Finans",
       "tag": "FIN",
-      "url": "https://finans.dk/rss"
+      "url": "https://feeds.finans.dk/seneste"
     },
     {
       "name": "Altinget",
       "tag": "ALT",
       "url": "https://www.altinget.dk/rss"
-    },
-    {
-      "name": "Kristeligt Dagblad",
-      "tag": "KD",
-      "url": "https://www.kristeligt-dagblad.dk/rss"
     },
     {
       "name": "Version2",
@@ -74,12 +69,41 @@
     {
       "name": "Computerworld",
       "tag": "CW",
-      "url": "https://www.computerworld.dk/rss"
+      "url": "https://www.computerworld.dk/rss/all"
     },
     {
       "name": "Avisen.dk",
       "tag": "AVI",
       "url": "https://www.avisen.dk/rss.aspx"
+    },
+    {
+      "name": "DataTech (Ingeniøren)",
+      "tag": "DT",
+      "url": "https://pro.ing.dk/datatech/rss"
+    },
+    {
+      "name": "AI Portalen",
+      "tag": "AIP",
+      "allAI": true,
+      "url": "https://www.ai-portalen.dk/feed/"
+    },
+    {
+      "name": "Videnskab.dk",
+      "tag": "VID",
+      "url": "https://videnskab.dk/feed"
+    },
+    {
+      "name": "Prompt (DR-podcast)",
+      "tag": "PRM",
+      "allAI": true,
+      "noBanner": true,
+      "url": "https://api.dr.dk/podcasts/v1/feeds/prompt.xml?format=podcast"
+    },
+    {
+      "name": "TechTopia (podcast)",
+      "tag": "TT",
+      "noBanner": true,
+      "url": "https://tv.ida.dk/audiopodcast?album%5fid=16944635"
     },
     {
       "name": "Google News DK søgning: AI",
@@ -94,22 +118,26 @@
     {
       "name": "The Verge",
       "tag": "VRG",
-      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+      "allAI": true
     },
     {
       "name": "TechCrunch",
       "tag": "TC",
-      "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/",
+      "allAI": true
     },
     {
       "name": "Ars Technica",
       "tag": "ARS",
-      "url": "https://arstechnica.com/ai/feed/"
+      "url": "https://arstechnica.com/ai/feed/",
+      "allAI": true
     },
     {
       "name": "MIT Technology Review",
       "tag": "MIT",
-      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
+      "allAI": true
     },
     {
       "name": "Wired",
@@ -140,6 +168,12 @@
       "name": "HuffPost",
       "tag": "HUF",
       "url": "https://chaski.huffpost.com/us/auto/vertical/technology"
+    },
+    {
+      "name": "The Rundown AI",
+      "tag": "RUN",
+      "allAI": true,
+      "url": "https://www.therundown.ai/feed"
     },
     {
       "name": "Google News US søgning: AI",
