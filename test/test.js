@@ -67,3 +67,9 @@ test('Regression fra review', () => {
   assert.ok(Date.parse(h.date) <= Date.now() + 1000, 'fremtidige datoer klemmes');
 });
 
+
+test('Google News: oprindeligt medie gemmes', () => {
+  const [i] = parseFeed(`<rss><channel><item><title>Ny AI-lov vedtaget - Berlingske</title><link>https://news.google.com/rss/articles/abc</link><source url="https://www.berlingske.dk">Berlingske</source></item></channel></rss>`);
+  assert.strictEqual(i.origin, 'Berlingske');
+  assert.strictEqual(i.title, 'Ny AI-lov vedtaget - Berlingske');
+});

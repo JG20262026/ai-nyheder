@@ -34,7 +34,14 @@ async function fetchFeed(src, group) {
     const newest = items.map(i => i.date).filter(Boolean).sort().pop() || null;
     const stale = !newest || Date.now() - Date.parse(newest) > STALE_DAYS * 86400000;
     const tag = (src.tag || src.name.slice(0, 3)).toUpperCase();
-    const out = items.map(i => ({ ...i, source: src.name, tag }));
+    const out = items.map(i => {
+      if (src.aggregator && i.origin) {
+        // "Overskrift - Berlingske" → "Overskrift", kilde "Berlingske (via Google News)"
+        const title = i.title.endsWith(' - ' + i.origin) ? i.title.slice(0, -(i.origin.length + 3)) : i.title;
+        return { ...i, title, source: `${i.origin} (via ${src.via || src.name})`, tag: abbr(i.origin) };
+      }
+      return { ...i, source: src.name, tag };
+    });
     lastGood.set(src.url, { at: new Date().toISOString(), items: out });
     return { status: { name: src.name, group, url: src.url, ok: true, count: items.length, newest, stale, ms: Date.now() - started }, items: out };
   } catch (e) {
@@ -51,9 +58,24 @@ function linkKey(link) {
   try { const u = new URL(link); u.hash = ''; [...u.searchParams.keys()].filter(k => /^utm_/i.test(k)).forEach(k => u.searchParams.delete(k)); return u.href; }
   catch { return link; }
 }
-function dedupe(items) {
+const titleKey = t => t.toLowerCase().replace(/[^a-z0-9æøåäöüé]+/g, '');
+function dedupe(items) { // første forekomst vinder: direkte feeds står før Google News i feeds.json
   const seen = new Set();
-  return items.filter(i => { const k = linkKey(i.link); if (seen.has(k)) return false; seen.add(k); return true; });
+  return items.filter(i => {
+    const k1 = linkKey(i.link), k2 = 't:' + titleKey(i.title);
+    if (seen.has(k1) || seen.has(k2)) return false;
+    seen.add(k1); seen.add(k2); return true;
+  });
+}
+const KNOWN = { 'Jyllands-Posten': 'JP', 'Berlingske': 'BER', 'B.T.': 'BT', 'Finans': 'FIN', 'Kristeligt Dagblad': 'KD',
+  'Computerworld': 'CW', 'DR': 'DR', 'TV 2': 'TV2', 'Politiken': 'POL', 'Ekstra Bladet': 'EB', 'Børsen': 'BØR',
+  'Information': 'INF', 'Altinget': 'ALT', 'Version2': 'V2', 'Ingeniøren': 'ING', 'Reuters': 'RTR', 'The Guardian': 'GDN',
+  'TechCrunch': 'TC', 'WIRED': 'WRD', 'Wired': 'WRD', 'CNBC': 'CNBC', 'Bloomberg': 'BBG', 'Financial Times': 'FT',
+  'The Verge': 'VRG', 'BBC': 'BBC', 'The New York Times': 'NYT', 'Forbes': 'FRB', 'CNN': 'CNN', 'HuffPost': 'HUF' };
+function abbr(name) {
+  if (KNOWN[name]) return KNOWN[name];
+  const words = name.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(w => w && !/^(the|og|and|of)$/i.test(w));
+  return (words.length > 1 ? words.map(w => w[0]).join('') : (words[0] || '?')).slice(0, 3).toUpperCase();
 }
 function loadFeeds() {
   let feeds;

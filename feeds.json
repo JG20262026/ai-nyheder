@@ -1,5 +1,5 @@
 {
-  "_info": "Kilder til dashboardet. 'dk' = danske medier (banner + AI i Danmark). 'world' = internationale medier (AI i verden). 'tag' = forkortelsen i listen. Tilføj eller fjern linjer frit; dashboardet viser, hvilke kilder der ikke kunne hentes.",
+  "_info": "Kilder til dashboardet. 'dk' = danske medier (banner + AI i Danmark). 'world' = internationale medier (AI i verden). 'tag' = forkortelsen i listen. Tilføj eller fjern linjer frit; dashboardet viser, hvilke kilder der ikke kunne hentes. 'aggregator': true betyder, at feedet samler flere medier (fx Google News); så vises det oprindelige medie.",
   "dk": [
     {
       "name": "DR",
@@ -80,6 +80,20 @@
       "name": "Avisen.dk",
       "tag": "AVI",
       "url": "https://www.avisen.dk/rss.aspx"
+    },
+    {
+      "name": "Google News DK forside",
+      "tag": "GN",
+      "aggregator": true,
+      "url": "https://news.google.com/rss?hl=da&gl=DK&ceid=DK:da",
+      "via": "Google News"
+    },
+    {
+      "name": "Google News DK søgning: AI",
+      "tag": "GN",
+      "aggregator": true,
+      "url": "https://news.google.com/rss/search?q=AI+when:7d&hl=da&gl=DK&ceid=DK:da",
+      "via": "Google News"
     }
   ],
   "world": [
@@ -106,7 +120,7 @@
     {
       "name": "Wired",
       "tag": "WRD",
-      "url": "https://www.wired.com/feed/tag/ai/latest/rss"
+      "url": "https://www.wired.com/feed/rss"
     },
     {
       "name": "The Guardian",
@@ -127,6 +141,18 @@
       "name": "New York Times",
       "tag": "NYT",
       "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml"
+    },
+    {
+      "name": "HuffPost",
+      "tag": "HUF",
+      "url": "https://chaski.huffpost.com/us/auto/vertical/technology"
+    },
+    {
+      "name": "Google News US søgning: AI",
+      "tag": "GN",
+      "aggregator": true,
+      "url": "https://news.google.com/rss/search?q=AI+when:7d&hl=en-US&gl=US&ceid=US:en",
+      "via": "Google News"
     }
   ]
 }
