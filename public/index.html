@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>AI-nyheder</title>
+<style>
+  :root {
+    --bg: #eceef1; --panel: #ffffff; --ink: #111418; --muted: #474d55; --faint: #5c636b; --rule: #e1e4e8;
+    --hot: #fff6d6; --hot-edge: #e0a100;
+    --dk: #b3122e; --dk-bg: #fbe9ec; --world: #1557b0; --world-bg: #e7effb; --tag-bg: #e8f0fe; --tag-ink: #1a4fa0; --warn: #9a5b00; --ticker-bg: #141414; --ticker-ink: #f2f2f2; --accent: #c8102e;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0d0f12; --panel: #171a1f; --ink: #eef0f2; --muted: #b9bec5; --faint: #9aa0a8; --rule: #2b3036;
+      --hot: #33290f; --hot-edge: #e0a100;
+      --dk: #ff7a8c; --dk-bg: #3a1a20; --world: #8ab8ff; --world-bg: #172a45; --tag-bg: #1c2b44; --tag-ink: #9cc0ff; --warn: #f0b54a; --ticker-bg: #000; --accent: #ff5c6e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.35 var(--sans); }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--tag-ink); outline-offset: 2px; }
+
+  /* Banner */
+  .ticker { position: sticky; top: 0; z-index: 10; display: flex; height: 68px; background: var(--ticker-bg); color: var(--ticker-ink); font-size: 26px; }
+  .ticker .label { flex: none; display: flex; align-items: center; padding: 0 24px; background: var(--accent); color: #fff; font-weight: 700; font-size: 22px; letter-spacing: .1em; }
+  .ticker .wrap { flex: 1; overflow: hidden; }
+  .ticker .track { display: inline-flex; height: 100%; align-items: center; white-space: nowrap; animation: scroll var(--dur, 240s) linear infinite; }
+  .ticker:hover .track, .ticker:focus-within .track, .ticker.paused .track { animation-play-state: paused; }
+  .ticker a { padding: 0 32px; border-right: 2px solid #ffffff22; }
+  .ticker a:hover { text-decoration: underline; }
+  .ticker .tt { font-family: var(--mono); opacity: .6; margin: 0 12px; }
+  .ticker .ts { font-weight: 700; }
+  .ticker button { flex: none; border: 0; border-left: 2px solid #ffffff22; background: none; color: var(--ticker-ink); font: inherit; font-size: 20px; padding: 0 24px; cursor: pointer; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker .track { animation: none; } .ticker .wrap { overflow-x: auto; } }
+
+  /* Topbar */
+  .top { max-width: 1900px; margin: 0 auto; padding: 12px 16px 6px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
+  .top h1 { margin: 0; font-size: 24px; }
+  .top .date { color: var(--muted); font-size: 16px; }
+  .top .right { margin-left: auto; display: flex; gap: 10px; align-items: baseline; color: var(--muted); font-size: 12px; }
+  .top button { font: inherit; font-size: 12px; padding: 3px 9px; border: 1px solid var(--rule); border-radius: 4px; background: var(--panel); color: var(--ink); cursor: pointer; }
+  .status { max-width: 1900px; margin: 0 auto; padding: 0 16px 8px; font-size: 12px; color: var(--muted); }
+  .status summary { cursor: pointer; width: fit-content; }
+  .status .bad { color: var(--warn); font-weight: 600; }
+  .status ul { columns: 3 240px; margin: 6px 0; padding-left: 16px; }
+  .notice { max-width: 1868px; margin: 6px auto; padding: 8px 12px; border-left: 3px solid var(--warn); background: var(--panel); }
+
+  /* Strømme */
+  main { max-width: 1900px; margin: 0 auto; padding: 4px 20px 40px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  @media (max-width: 1100px) { main { grid-template-columns: minmax(0, 1fr); } }
+  .col { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; border-top: 5px solid var(--c); }
+  #sec-dk { --c: var(--dk); --c-bg: var(--dk-bg); } #sec-world { --c: var(--world); --c-bg: var(--world-bg); }
+  .col h2 { margin: 0; padding: 14px 20px; font-size: 22px; font-weight: 700; letter-spacing: -.01em; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: baseline; color: var(--c); }
+  .col h2 span { font-weight: 500; font-size: 15px; color: var(--muted); }
+  ol { list-style: none; margin: 0; padding: 0; }
+  .r { display: grid; grid-template-columns: 96px minmax(0, 1fr) 52px; gap: 14px; align-items: baseline; padding: 11px 20px; border-top: 1px solid var(--rule); border-left: 4px solid transparent; }
+  li:first-child .r { border-top: 0; }
+  .r:hover { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .r.hot { background: var(--hot); border-left-color: var(--hot-edge); }
+  .r time { font-family: var(--mono); font-size: 15px; color: var(--faint); white-space: nowrap; }
+  .r .hl { font-size: 19px; line-height: 1.35; font-weight: 500; color: var(--ink); }
+  .r .hl:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .r:visited .hl { color: var(--muted); }
+  .tag { justify-self: end; font-family: var(--mono); font-size: 13px; font-weight: 700; padding: 2px 7px; border-radius: 4px; background: var(--c-bg); color: var(--c); }
+  .empty { font-size: 17px; padding: 20px; color: var(--muted); font-style: italic; margin: 0; }
+  footer { max-width: 1900px; margin: 0 auto; padding: 0 16px 24px; font-size: 11px; color: var(--faint); }
+@media (max-width: 600px) { .r { grid-template-columns: 64px minmax(0, 1fr) 44px; padding: 10px 12px; gap: 10px; } .r .hl { font-size: 17px; } .r time { font-size: 13px; white-space: normal; } }
+  @media (max-width: 600px) { .ticker { height: 48px; font-size: 18px; } .ticker .label { font-size: 14px; padding: 0 12px; } .ticker button { font-size: 14px; padding: 0 12px; } }
+</style>
+</head>
+<body>
+<div class="ticker" id="ticker" role="region" aria-label="Seneste nyheder fra danske medier">
+  <div class="label">SENESTE</div>
+  <div class="wrap"><div class="track" id="track"><span>Henter nyheder…</span></div></div>
+  <button id="pause" type="button" aria-pressed="false">❚❚ Pause</button>
+</div>
+
+<div class="top">
+  <h1>AI-nyheder</h1><span class="date" id="today"></span>
+  <div class="right"><span id="updated" aria-live="polite">Henter…</span><button id="refresh" type="button">Opdatér</button></div>
+</div>
+<details class="status"><summary id="status-sum">Kilder</summary><ul id="status-list"></ul></details>
+<div class="notice" id="notice" hidden></div>
+
+<main>
+  <section class="col" id="sec-dk" aria-labelledby="h-dk"><h2 id="h-dk">AI i Danmark <span id="c-dk"></span></h2><ol id="col-dk"></ol></section>
+  <section class="col" id="sec-world" aria-labelledby="h-world"><h2 id="h-world">AI i verden <span id="c-world"></span></h2><ol id="col-world"></ol></section>
+</main>
+<footer>Hentet direkte fra mediernes RSS-feeds og opdateret automatisk. Gul baggrund = udgivet inden for den seneste time.
+  AI-filter: ordet “AI” (store bogstaver, selvstændigt ord) i overskrift eller resumé.</footer>
+
+<script>
+const POLL_MS = 5 * 60 * 1000;
+// Lokalt (localhost) spørges serveren; på websitet læses data.json, som GitHub opdaterer ca. hvert 15. minut.
+const STATIC = !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const hhmm = iso => new Date(iso).toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' });
+const midnight = off => { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - off); return d.getTime(); };
+function when(iso) { // "09.08" i dag, "i går 13.20", ellers "28. nov."
+  const t = Date.parse(iso);
+  if (t >= midnight(0)) return hhmm(iso);
+  if (t >= midnight(1)) return 'i går ' + hhmm(iso);
+  return new Date(iso).toLocaleDateString('da-DK', { day: 'numeric', month: 'short' });
+}
+const anchor = it => { const a = el('a'); a.href = it.link; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; };
+
+function renderColumn(listId, countId, items) {
+  const ol = $(listId); ol.replaceChildren();
+  const today = items.filter(i => Date.parse(i.date) >= midnight(0)).length;
+  $(countId).textContent = `${today} i dag`;
+  if (!items.length) { const li = el('li'); li.append(el('p', 'empty', 'Ingen AI-nyheder fundet i de kilder, der kunne hentes. Det betyder ikke, at der ingen findes — se kildelisten.')); ol.append(li); return; }
+  for (const it of items) {
+    const li = el('li'), a = anchor(it);
+    a.className = 'r' + (Date.now() - Date.parse(it.date) < 3600000 ? ' hot' : '');
+    if (it.summary) a.title = it.summary;
+    const t = el('time', null, when(it.date)); t.dateTime = it.date;
+    const tag = el('span', 'tag', it.tag); tag.title = it.source;
+    a.append(t, el('span', 'hl', it.title), tag);
+    li.append(a); ol.append(li);
+  }
+}
+
+let lastTickerKey = '';
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tickerMessage(text) { lastTickerKey = ''; const t = $('track'); t.replaceChildren(el('span', null, text)); t.style.animation = 'none'; }
+function renderTicker(items) {
+  const key = items.map(i => i.link).join('|'); if (key === lastTickerKey) return; lastTickerKey = key;
+  if (!items.length) return tickerMessage('Ingen danske nyheder fra de sidste 24 timer kunne hentes lige nu.');
+  const track = $('track'); track.replaceChildren(); track.style.animation = '';
+  for (let copy = 0; copy < (reduced ? 1 : 2); copy++) for (const it of items) {
+    const a = anchor(it); if (copy) { a.setAttribute('aria-hidden', 'true'); a.tabIndex = -1; }
+    a.append(el('span', 'ts', it.source), el('span', 'tt', hhmm(it.date)), it.title); track.append(a);
+  }
+  const setDur = () => track.style.setProperty('--dur', Math.max(60, track.scrollWidth / 2 / 140) + 's');
+  requestAnimationFrame(setDur); document.fonts && document.fonts.ready.then(setDur);
+}
+
+function renderStatus(sources) {
+  const bad = sources.filter(s => !s.ok), stale = sources.filter(s => s.ok && s.stale);
+  const sum = $('status-sum'); sum.replaceChildren(`Kilder: ${sources.length - bad.length} af ${sources.length} hentet`);
+  if (bad.length) sum.append(' · ', el('span', 'bad', `${bad.length} fejlede: ${bad.map(s => s.name).join(', ')}`));
+  if (stale.length) sum.append(' · ', el('span', 'bad', `ingen nye nyheder i 7 dage: ${stale.map(s => s.name).join(', ')}`));
+  const ul = $('status-list'); ul.replaceChildren();
+  for (const s of sources) {
+    const li = el('li');
+    const ok = `${s.count} nyheder` + (s.newest ? `, nyeste ${when(s.newest)}` : ', ingen datoer') + (s.stale ? ' ⚠ forældet' : '');
+    const err = `fejl: ${s.error}` + (s.keptFrom ? ` (viser nyheder hentet ${hhmm(s.keptFrom)})` : '');
+    li.append(el('b', null, s.name), ` (${s.group === 'dk' ? 'DK' : 'verden'}) — `, s.ok ? ok : err); ul.append(li);
+  }
+}
+
+async function load(force) {
+  $('updated').textContent = 'Henter…';
+  try {
+    const res = STATIC ? await fetch('data.json?t=' + Date.now(), { cache: 'no-store' })
+      : await fetch('/api/news' + (force ? '?refresh=1' : ''), { cache: 'no-store', headers: force ? { 'X-Dashboard': '1' } : {} });
+    const d = await res.json();
+    if (!res.ok || d.error) throw new Error(d.error || 'HTTP ' + res.status);
+    renderTicker(d.banner); renderColumn('col-dk', 'c-dk', d.aiDk); renderColumn('col-world', 'c-world', d.aiWorld); renderStatus(d.sources);
+    $('updated').textContent = 'Opdateret ' + hhmm(d.fetchedAt);
+    const n = $('notice'); n.hidden = d.sources.some(s => s.ok);
+    if (!n.hidden) n.textContent = 'Ingen kilder kunne hentes. Tjek internetforbindelsen, eller om medierne har ændret deres feed-adresser (feeds.json).';
+  } catch (e) {
+    $('updated').textContent = 'Fejl ved hentning';
+    tickerMessage('Nyhederne kunne ikke hentes — se fejlbeskeden nedenfor.');
+    const n = $('notice'); n.hidden = false; n.textContent = 'Kunne ikke hente nyheder: ' + e.message;
+  }
+}
+
+$('today').textContent = new Date().toLocaleDateString('da-DK', { weekday: 'long', day: 'numeric', month: 'long' });
+$('refresh').onclick = () => load(true);
+$('pause').onclick = () => {
+  const p = $('ticker').classList.toggle('paused');
+  $('pause').textContent = p ? '▶ Afspil' : '❚❚ Pause'; $('pause').setAttribute('aria-pressed', String(p));
+};
+load(false);
+setInterval(() => load(false), POLL_MS);
+</script>
+</body>
+</html>

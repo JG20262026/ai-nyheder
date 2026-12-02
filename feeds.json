@@ -1,0 +1,132 @@
+{
+  "_info": "Kilder til dashboardet. 'dk' = danske medier (banner + AI i Danmark). 'world' = internationale medier (AI i verden). 'tag' = forkortelsen i listen. Tilføj eller fjern linjer frit; dashboardet viser, hvilke kilder der ikke kunne hentes.",
+  "dk": [
+    {
+      "name": "DR",
+      "tag": "DR",
+      "url": "https://www.dr.dk/nyheder/service/feeds/allenyheder"
+    },
+    {
+      "name": "TV 2",
+      "tag": "TV2",
+      "url": "https://feeds.services.tv2.dk/api/feeds/nyheder/rss"
+    },
+    {
+      "name": "Politiken",
+      "tag": "POL",
+      "url": "https://politiken.dk/rss/senestenyt.rss"
+    },
+    {
+      "name": "Jyllands-Posten",
+      "tag": "JP",
+      "url": "https://jyllands-posten.dk/?service=rssfeed"
+    },
+    {
+      "name": "Ekstra Bladet",
+      "tag": "EB",
+      "url": "https://ekstrabladet.dk/rssfeed/all/"
+    },
+    {
+      "name": "Berlingske",
+      "tag": "BER",
+      "url": "https://www.berlingske.dk/content/rss"
+    },
+    {
+      "name": "B.T.",
+      "tag": "BT",
+      "url": "https://www.bt.dk/bt/seneste/rss"
+    },
+    {
+      "name": "Information",
+      "tag": "INF",
+      "url": "https://www.information.dk/feed"
+    },
+    {
+      "name": "Børsen",
+      "tag": "BØR",
+      "url": "https://borsen.dk/rss"
+    },
+    {
+      "name": "Finans",
+      "tag": "FIN",
+      "url": "https://finans.dk/rss"
+    },
+    {
+      "name": "Altinget",
+      "tag": "ALT",
+      "url": "https://www.altinget.dk/rss"
+    },
+    {
+      "name": "Kristeligt Dagblad",
+      "tag": "KD",
+      "url": "https://www.kristeligt-dagblad.dk/rss"
+    },
+    {
+      "name": "Version2",
+      "tag": "V2",
+      "url": "https://www.version2.dk/rss"
+    },
+    {
+      "name": "Ingeniøren",
+      "tag": "ING",
+      "url": "https://ing.dk/rss"
+    },
+    {
+      "name": "Computerworld",
+      "tag": "CW",
+      "url": "https://www.computerworld.dk/rss"
+    },
+    {
+      "name": "Avisen.dk",
+      "tag": "AVI",
+      "url": "https://www.avisen.dk/rss.aspx"
+    }
+  ],
+  "world": [
+    {
+      "name": "The Verge",
+      "tag": "VRG",
+      "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+    },
+    {
+      "name": "TechCrunch",
+      "tag": "TC",
+      "url": "https://techcrunch.com/category/artificial-intelligence/feed/"
+    },
+    {
+      "name": "Ars Technica",
+      "tag": "ARS",
+      "url": "https://arstechnica.com/ai/feed/"
+    },
+    {
+      "name": "MIT Technology Review",
+      "tag": "MIT",
+      "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    },
+    {
+      "name": "Wired",
+      "tag": "WRD",
+      "url": "https://www.wired.com/feed/tag/ai/latest/rss"
+    },
+    {
+      "name": "The Guardian",
+      "tag": "GDN",
+      "url": "https://www.theguardian.com/technology/artificialintelligenceai/rss"
+    },
+    {
+      "name": "BBC",
+      "tag": "BBC",
+      "url": "https://feeds.bbci.co.uk/news/technology/rss.xml"
+    },
+    {
+      "name": "VentureBeat",
+      "tag": "VB",
+      "url": "https://venturebeat.com/category/ai/feed/"
+    },
+    {
+      "name": "New York Times",
+      "tag": "NYT",
+      "url": "https://rss.nytimes.com/services/xml/rss/nyt/Technology.xml"
+    }
+  ]
+}
