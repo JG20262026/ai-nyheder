@@ -82,14 +82,6 @@
       "url": "https://www.avisen.dk/rss.aspx"
     },
     {
-      "name": "Google News DK (medier der blokerer)",
-      "tag": "GN",
-      "aggregator": true,
-      "url": "https://news.google.com/rss/search?q=when%3A1d+%28site%3Aberlingske.dk+OR+site%3Ajyllands-posten.dk+OR+site%3Abt.dk+OR+site%3Afinans.dk+OR+site%3Akristeligt-dagblad.dk+OR+site%3Acomputerworld.dk+OR+site%3Aweekendavisen.dk+OR+site%3Azetland.dk%29&hl=da&gl=DK&ceid=DK%3Ada",
-      "via": "Google News",
-      "onlyDomain": ".dk"
-    },
-    {
       "name": "Google News DK søgning: AI",
       "tag": "GN",
       "aggregator": true,
