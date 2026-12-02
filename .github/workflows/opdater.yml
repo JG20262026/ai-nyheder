@@ -28,6 +28,8 @@ jobs:
         with:
           node-version: 20
       - run: node --test test/test.js
+      - run: node tools/probe.js
+        if: hashFiles('tools/probe-urls.txt') != ''
       - run: node scripts/build-site.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
