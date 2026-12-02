@@ -247,7 +247,7 @@
       "via": "Google News",
       "aggregator": true,
       "allAI": true,
-      "url": "https://news.google.com/rss/search?q=when%3A14d+%28site%3Aanthropic.com+OR+site%3Adeeplearning.ai%29&hl=en-US&gl=US&ceid=US%3Aen"
+      "url": "https://news.google.com/rss/search?q=when%3A14d+%28site%3Aanthropic.com%2Fnews+OR+site%3Adeeplearning.ai%2Fthe-batch%29&hl=en-US&gl=US&ceid=US%3Aen"
     }
   ]
 }
