@@ -106,6 +106,25 @@
       "url": "https://tv.ida.dk/audiopodcast?album%5fid=16944635"
     },
     {
+      "name": "Alexandra Instituttet",
+      "tag": "ALX",
+      "url": "https://alexandra.dk/feed/"
+    },
+    {
+      "name": "AI Bros (podcast)",
+      "tag": "BRO",
+      "allAI": true,
+      "noBanner": true,
+      "url": "https://api.riverside.fm/hosting/ZWrhqpbt.rss"
+    },
+    {
+      "name": "Johnny's Garage (podcast)",
+      "tag": "JG",
+      "allAI": true,
+      "noBanner": true,
+      "url": "https://anchor.fm/s/111d88ecc/podcast/rss"
+    },
+    {
       "name": "Google News DK søgning: AI",
       "tag": "GN",
       "aggregator": true,
@@ -176,11 +195,59 @@
       "url": "https://www.therundown.ai/feed"
     },
     {
+      "name": "TLDR AI",
+      "tag": "TLDR",
+      "allAI": true,
+      "url": "https://tldr.tech/api/rss/ai"
+    },
+    {
+      "name": "Ben's Bites",
+      "tag": "BB",
+      "allAI": true,
+      "url": "https://www.bensbites.com/feed"
+    },
+    {
+      "name": "Hugging Face Blog",
+      "tag": "HF",
+      "allAI": true,
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "name": "Hard Fork (NYT-podcast)",
+      "tag": "HFK",
+      "url": "https://feeds.simplecast.com/6HKOhNgS"
+    },
+    {
+      "name": "Latent Space",
+      "tag": "LS",
+      "allAI": true,
+      "url": "https://www.latent.space/feed"
+    },
+    {
+      "name": "OpenAI News",
+      "tag": "OAI",
+      "allAI": true,
+      "url": "https://openai.com/news/rss.xml"
+    },
+    {
+      "name": "Google DeepMind Blog",
+      "tag": "GDM",
+      "allAI": true,
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    {
       "name": "Google News US søgning: AI",
       "tag": "GN",
       "aggregator": true,
       "url": "https://news.google.com/rss/search?q=AI+when:7d&hl=en-US&gl=US&ceid=US:en",
       "via": "Google News"
+    },
+    {
+      "name": "Google News: Anthropic + The Batch",
+      "via": "Google News",
+      "aggregator": true,
+      "allAI": true,
+      "url": "https://news.google.com/rss/search?q=when%3A14d+%28site%3Aanthropic.com+OR+site%3Adeeplearning.ai%29&hl=en-US&gl=US&ceid=US%3Aen"
     }
   ]
 }

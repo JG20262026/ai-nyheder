@@ -40,7 +40,7 @@ async function fetchFeed(src, group) {
       if (src.aggregator && i.origin) {
         // "Overskrift - Berlingske" → "Overskrift", kilde "Berlingske (via Google News)"
         const title = i.title.endsWith(' - ' + i.origin) ? i.title.slice(0, -(i.origin.length + 3)) : i.title;
-        return { ...i, title, source: `${i.origin} (via ${src.via || src.name})`, tag: abbr(i.origin) };
+        return { ...i, title, source: `${i.origin} (via ${src.via || src.name})`, tag: abbr(i.origin), allAI: !!src.allAI };
       }
       return { ...i, source: src.name, tag, allAI: !!src.allAI, noBanner: !!src.noBanner };
     });
@@ -73,7 +73,7 @@ const KNOWN = { 'Jyllands-Posten': 'JP', 'Berlingske': 'BER', 'B.T.': 'BT', 'Fin
   'Computerworld': 'CW', 'DR': 'DR', 'TV 2': 'TV2', 'Politiken': 'POL', 'Ekstra Bladet': 'EB', 'Børsen': 'BØR',
   'Information': 'INF', 'Altinget': 'ALT', 'Version2': 'V2', 'Ingeniøren': 'ING', 'Reuters': 'RTR', 'The Guardian': 'GDN',
   'TechCrunch': 'TC', 'WIRED': 'WRD', 'Wired': 'WRD', 'CNBC': 'CNBC', 'Bloomberg': 'BBG', 'Financial Times': 'FT',
-  'The Verge': 'VRG', 'BBC': 'BBC', 'The New York Times': 'NYT', 'Forbes': 'FRB', 'CNN': 'CNN', 'HuffPost': 'HUF' };
+  'The Verge': 'VRG', 'BBC': 'BBC', 'The New York Times': 'NYT', 'Forbes': 'FRB', 'CNN': 'CNN', 'HuffPost': 'HUF', 'Anthropic': 'ANT', 'DeepLearning.AI': 'DLA' };
 function abbr(name) {
   if (KNOWN[name]) return KNOWN[name];
   const words = name.replace(/[^\p{L}\p{N} ]/gu, ' ').split(/\s+/).filter(w => w && !/^(the|og|and|of)$/i.test(w));
